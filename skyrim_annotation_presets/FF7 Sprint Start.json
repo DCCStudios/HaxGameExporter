@@ -1,9 +1,0 @@
-{
-    "description": "FF7 Cloud sprint start. Unlike the walk and run starts it still replaces the sprint loop clip directly (male/mt_sprintforward.hkx, 2hm_sprintforwardsword.hkx), so it keeps its own hand-over: FF7SprintStart_End at frameLast-5. Do not put FootSprintLeft/Right before that point: a sprint foot plant also ends the start early.",
-    "annotations": [
-        {
-            "position": "frameLast-5",
-            "text": "FF7SprintStart_End"
-        }
-    ]
-}

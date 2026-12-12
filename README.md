@@ -19,8 +19,6 @@ A plugin is a file named `ExportProcess_<Game>.py` in `hax_exporter_data\Process
 | Skyrim | `ExportProcess_Skyrim.py`: FBX to `.hkx`, with an annotation creator and joint presets | The HKX conversion tools it asks for in its settings (`blender-hkx.exe`, optionally `hkanno64.exe` and `hkxconv.exe`) |
 | Fallout 4 | `ExportProcess_Fallout4.py`: writes `.hkx` directly | The [F4 Animation Toolkit](https://github.com/DCCStudios/F4AnimationToolkit), which holds the plugin's engine and the rigs |
 
-`skyrim_annotation_presets` holds annotation presets for the Skyrim annotation creator. The installer copies them to `Documents\maya\scripts\skyrim_annotation_presets` and never replaces one you already have.
-
 ## Other projects that use this repository
 
 The STALKER 2 modding tools carry this repository as a submodule at `Scripts\Animation Exporter`. The F4 Animation Toolkit's installer downloads it. Both take whatever is on `main`, so `main` should always be a working exporter.
