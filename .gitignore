@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.bak*
+*_backup
+_pre_*/
+_retired*/
+HaxExporterOutputLog.txt

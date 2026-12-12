@@ -1,0 +1,225 @@
+{
+    "description": "Effects of Cloud's limit 3 from FF7 Rebirth (B_AtkLimit03_0): the blade fire, the whirlwind round Cloud, the five cuts of the flurry, the charge on the blade and the finishing ring. Frames are 30 fps frames from the clip start and fit a clip as long as the Rebirth one (10.27 s, 308 frames); move the bookmarks if yours differs. The FF7 Limit Gauge plugin spawns the effects in game (it needs Payload Interpreter for the PIE event). Format: PIE.@FF7VFX|nif|root or weapon|seconds|x|y|z, then nine rotation numbers for a tilted spawn. x right, y forward, z up, Skyrim units from the root. PIE.@FF7VFXEND ends an effect that follows the weapon. Sword trail: 7 Precision hit windows at the game's damage windows, each a Collision_Add carrying the Rebirth trail mesh for that moment and closed by a Collision_Remove, after one Collision_AttackStart at frame 0. They are hit windows as well as trails: move, widen or delete them to suit the clip. Sounds: 23 SoundPlay annotations using the mod FF7 Cloud Audio - Rebirth. Eleven are the game's own cues; the FF7R_FX_PC0000_Limit03 sounds are paired with the effects by name; the five FF7R_se_B_NAttack between frames 96 and 141 are stand-ins for the flurry swishes the mod does not have. Camera: 6 PIE.@FF7SHAKE|strength|seconds annotations at the game's camera shake times (the strengths are estimates). Cloud's voice lines are not included. Written by FF7 Limit Gauge SKSE/tools/make_annotation_presets.py.",
+    "annotations": [
+        {
+            "position": "frame0",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Sword_01.nif|weapon|1.6|0|0|0"
+        },
+        {
+            "position": "frame0",
+            "text": "SoundPlay.FF7R_SE_PC0000_B_AtkLimit03_0_startWhoosh"
+        },
+        {
+            "position": "frame0",
+            "text": "Collision_AttackStart"
+        },
+        {
+            "position": "frame8",
+            "text": "SoundPlay.FF7R_se_hikinuki"
+        },
+        {
+            "position": "frame48",
+            "text": "SoundPlay.FF7R_SE_PC0000_B_AtkLimit03_0_swordUp"
+        },
+        {
+            "position": "frame55",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Body_Omen_01.nif|root|2.6|0|0|0"
+        },
+        {
+            "position": "frame55",
+            "text": "SoundPlay.FF7R_FX_PC0000_Limit03_Wind_01"
+        },
+        {
+            "position": "frame68",
+            "text": "SoundPlay.FF7R_SE_PC0000_B_AtkLimit03_0_rushReady"
+        },
+        {
+            "position": "frame84",
+            "text": "SoundPlay.FF7R_SE_PC0000_B_BurstChain_00_02_01_0_jump"
+        },
+        {
+            "position": "frame84",
+            "text": "SoundPlay.FF7R_SE_PC0000_B_AtkLimit03_0_rush"
+        },
+        {
+            "position": "frame96",
+            "text": "Collision_Add.node(WEAPON)|id(1)|trailMeshOverride(Effects/WeaponTrails/FF7/FF7Trail_Limit03.nif)|trailBaseColorOverride(1,1,1,1)|trailBaseColorScaleMult(1.8)|trailLifetimeMult(1.67)"
+        },
+        {
+            "position": "frame96",
+            "text": "SoundPlay.FF7R_se_B_NAttack"
+        },
+        {
+            "position": "frame97",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Slash_02.nif|root|1.2|35|49|105|0.25|0.433|-0.866|0.433|0.75|0.5|0.866|-0.5|0"
+        },
+        {
+            "position": "frame97",
+            "text": "SoundPlay.FF7R_FX_PC0000_Limit03_Slash_02"
+        },
+        {
+            "position": "frame101",
+            "text": "Collision_Remove.node(WEAPON)"
+        },
+        {
+            "position": "frame112",
+            "text": "SoundPlay.FF7R_se_B_NAttack"
+        },
+        {
+            "position": "frame114",
+            "text": "Collision_Add.node(WEAPON)|id(2)|trailMeshOverride(Effects/WeaponTrails/FF7/FF7Trail_Limit03.nif)|trailBaseColorOverride(1,1,1,1)|trailBaseColorScaleMult(1.8)|trailLifetimeMult(1.67)"
+        },
+        {
+            "position": "frame114",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Slash_02.nif|root|1.2|0|49|91|-0.2426|-0.7544|-0.6099|-0.0231|0.633|-0.7738|0.9698|-0.1736|-0.171"
+        },
+        {
+            "position": "frame114",
+            "text": "SoundPlay.FF7R_FX_PC0000_Limit03_Slash_02"
+        },
+        {
+            "position": "frame115",
+            "text": "PIE.@FF7SHAKE|1|0.45"
+        },
+        {
+            "position": "frame119",
+            "text": "Collision_Remove.node(WEAPON)"
+        },
+        {
+            "position": "frame122",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Slash_02.nif|root|1.2|0|14|91|0|0|-1|0.1736|0.9848|0|0.9848|-0.1736|0"
+        },
+        {
+            "position": "frame122",
+            "text": "SoundPlay.FF7R_FX_PC0000_Limit03_Slash_02"
+        },
+        {
+            "position": "frame122",
+            "text": "SoundPlay.FF7R_se_B_NAttack"
+        },
+        {
+            "position": "frame123",
+            "text": "Collision_Add.node(WEAPON)|id(3)|trailMeshOverride(Effects/WeaponTrails/FF7/FF7Trail_Limit03.nif)|trailBaseColorOverride(1,1,1,1)|trailBaseColorScaleMult(1.8)|trailLifetimeMult(1.67)"
+        },
+        {
+            "position": "frame124",
+            "text": "PIE.@FF7SHAKE|1|0.45"
+        },
+        {
+            "position": "frame126",
+            "text": "Collision_Remove.node(WEAPON)"
+        },
+        {
+            "position": "frame131",
+            "text": "SoundPlay.FF7R_se_B_NAttack"
+        },
+        {
+            "position": "frame131",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Slash_02.nif|root|1.2|0|42|63|-0.3696|0.7198|0.5875|0.0835|-0.604|0.7926|0.9254|0.342|0.1632"
+        },
+        {
+            "position": "frame131",
+            "text": "SoundPlay.FF7R_FX_PC0000_Limit03_Slash_02"
+        },
+        {
+            "position": "frame132",
+            "text": "Collision_Add.node(WEAPON)|id(4)|trailMeshOverride(Effects/WeaponTrails/FF7/FF7Trail_Limit03.nif)|trailBaseColorOverride(1,1,1,1)|trailBaseColorScaleMult(1.8)|trailLifetimeMult(1.67)"
+        },
+        {
+            "position": "frame134",
+            "text": "PIE.@FF7SHAKE|1|0.45"
+        },
+        {
+            "position": "frame136",
+            "text": "Collision_Remove.node(WEAPON)"
+        },
+        {
+            "position": "frame141",
+            "text": "Collision_Add.node(WEAPON)|id(5)|trailMeshOverride(Effects/WeaponTrails/FF7/FF7Trail_Limit03.nif)|trailBaseColorOverride(1,1,1,1)|trailBaseColorScaleMult(1.8)|trailLifetimeMult(1.67)"
+        },
+        {
+            "position": "frame141",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Slash_02.nif|root|1.2|0|56|112|-0.6428|0|-0.766|0|1|0|0.766|0|-0.6428"
+        },
+        {
+            "position": "frame141",
+            "text": "SoundPlay.FF7R_FX_PC0000_Limit03_Slash_02"
+        },
+        {
+            "position": "frame141",
+            "text": "PIE.@FF7SHAKE|1|0.45"
+        },
+        {
+            "position": "frame141",
+            "text": "SoundPlay.FF7R_se_B_NAttack"
+        },
+        {
+            "position": "frame153",
+            "text": "Collision_Remove.node(WEAPON)"
+        },
+        {
+            "position": "frame170",
+            "text": "SoundPlay.FF7R_SE_PC0000_B_AtkLimit03_0_lastCharge"
+        },
+        {
+            "position": "frame173",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_ChargeWeapon_01.nif|weapon|1.6|0|0|0"
+        },
+        {
+            "position": "frame176",
+            "text": "SoundPlay.FF7R_B_AtkCharge01_0_set"
+        },
+        {
+            "position": "frame210",
+            "text": "SoundPlay.FF7R_Par_Limit02_Slash_01"
+        },
+        {
+            "position": "frame211",
+            "text": "PIE.@FF7VFXEND|RebirthVFX/Limit03_Sword_01.nif"
+        },
+        {
+            "position": "frame212",
+            "text": "SoundPlay.FF7R_se_B_NAttack05_0"
+        },
+        {
+            "position": "frame214",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit03_Slash_01.nif|root|1.4|-21|105|63|-1|0|0|0|-0.9986|0.0523|0|0.0523|0.9986"
+        },
+        {
+            "position": "frame214",
+            "text": "SoundPlay.FF7R_FX_PC0000_Limit03_Slash_01"
+        },
+        {
+            "position": "frame214",
+            "text": "PIE.@FF7SHAKE|1.5|0.45"
+        },
+        {
+            "position": "frame215",
+            "text": "Collision_Add.node(WEAPON)|id(6)|trailMeshOverride(Effects/WeaponTrails/FF7/FF7Trail_Limit03.nif)|trailBaseColorOverride(1,1,1,1)|trailBaseColorScaleMult(1.8)|trailLifetimeMult(1.67)"
+        },
+        {
+            "position": "frame216",
+            "text": "PIE.@FF7VFXEND|RebirthVFX/Limit03_ChargeWeapon_01.nif"
+        },
+        {
+            "position": "frame221",
+            "text": "Collision_Remove.node(WEAPON)"
+        },
+        {
+            "position": "frame222",
+            "text": "Collision_Add.node(WEAPON)|id(7)|trailMeshOverride(Effects/WeaponTrails/FF7/FF7Trail_Limit03.nif)|trailBaseColorOverride(1,1,1,1)|trailBaseColorScaleMult(1.8)|trailLifetimeMult(1.67)"
+        },
+        {
+            "position": "frame225",
+            "text": "PIE.@FF7SHAKE|1|0.45"
+        },
+        {
+            "position": "frame226",
+            "text": "Collision_Remove.node(WEAPON)"
+        },
+        {
+            "position": "frame292",
+            "text": "SoundPlay.FF7R_se_kamaenaoshi2"
+        }
+    ]
+}

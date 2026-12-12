@@ -1,0 +1,1383 @@
+{
+    "_readme": "Annotation reference shown by the Skyrim Annotation Creator. Edit freely. mode: 'event' replaces the manual text field, 'param' appends to a Precision Collision_ payload with '|', 'payload' appends a Payload Interpreter instruction (as PIE.<instruction> when the field is empty). Use 'unverified': true for entries whose behaviour is not documented by a source you trust. mode 'example' with a 'timeline' is a worked example (Copy gives anno.txt lines); mode 'info' is an explanation only and cannot be inserted.",
+    "vanilla_events_file": "skyrim_vanilla_animation_events.txt",
+    "categories": [
+        {
+            "name": "Vanilla",
+            "intro": "Events read by Skyrim's own behavior graphs and engine. Names are not case sensitive (your moveset mixes HitFrame, hitFrame and hitframe and all of them work). Tick 'Show full vanilla event list' to search all 2,032 names from your All Vanilla Animation Events list; most of those are graph transitions sent by the behavior files, not annotations you place by hand.",
+            "entries": [
+                {
+                    "name": "HitFrame",
+                    "mode": "event",
+                    "description": "Right hand hit check: the moment a melee attack deals damage. Precision ignores it for collisions when Collision_AttackStart is present. A left hand hitframe needs the dual wield behavior patch.",
+                    "example": "HitFrame",
+                    "source": "Relevant_Events.txt, MCO/ADXP template"
+                },
+                {
+                    "name": "weaponSwing",
+                    "mode": "event",
+                    "description": "Swing sound of the right hand weapon. Precision also uses it as the attack timing unless Collision_AttackStart is at 0.0s. It plays only once per animation; for a second swing sound in the same clip, use weaponLeftSwing.",
+                    "example": "weaponSwing",
+                    "source": "Relevant_Events.txt, Precision docs, user note"
+                },
+                {
+                    "name": "weaponLeftSwing",
+                    "mode": "event",
+                    "description": "Swing sound of the left hand weapon. Also the way to get a second swing sound in one clip, since weaponSwing only plays once per animation.",
+                    "example": "weaponLeftSwing",
+                    "source": "Relevant_Events.txt, user note"
+                },
+                {
+                    "name": "preHitFrame",
+                    "mode": "event",
+                    "description": "Placed just before HitFrame in vanilla and MCO attacks. Your notes list its purpose as unknown, so treat it as copy-what-vanilla-does.",
+                    "example": "preHitFrame",
+                    "source": "Relevant_Events.txt, FF7 moveset",
+                    "unverified": true
+                },
+                {
+                    "name": "CastOKStart",
+                    "mode": "event",
+                    "description": "Present in vanilla and MCO attacks, paired with CastOKStop in the vanilla list. Your notes list its purpose as unknown.",
+                    "example": "CastOKStart",
+                    "source": "Relevant_Events.txt, FF7 moveset",
+                    "unverified": true
+                },
+                {
+                    "name": "attackStop",
+                    "mode": "event",
+                    "description": "Ends the attack state. Your notes say to put it at the length of the animation, and that leaving it out causes bugs.",
+                    "example": "attackStop",
+                    "source": "Relevant_Events.txt"
+                },
+                {
+                    "name": "AttackWinStart",
+                    "mode": "event",
+                    "description": "Vanilla attack combo window open (AttackWinStartLeft for the left hand). MCO replaces this with MCO_WinOpen.",
+                    "example": "AttackWinStart",
+                    "source": "Vanilla event list",
+                    "unverified": true
+                },
+                {
+                    "name": "AttackWinEnd",
+                    "mode": "event",
+                    "description": "Vanilla attack combo window close (AttackWinEndLeft for the left hand). MCO replaces this with MCO_WinClose.",
+                    "example": "AttackWinEnd",
+                    "source": "Vanilla event list",
+                    "unverified": true
+                },
+                {
+                    "name": "FootLeft",
+                    "mode": "event",
+                    "description": "Left footstep sound.",
+                    "example": "FootLeft",
+                    "source": "Relevant_Events.txt"
+                },
+                {
+                    "name": "FootRight",
+                    "mode": "event",
+                    "description": "Right footstep sound.",
+                    "example": "FootRight",
+                    "source": "Relevant_Events.txt"
+                },
+                {
+                    "name": "FootSprintLeft",
+                    "mode": "event",
+                    "description": "Left footstep while sprinting. Used in your moveset's sprint clips.",
+                    "example": "FootSprintLeft",
+                    "source": "Vanilla event list, FF7 moveset"
+                },
+                {
+                    "name": "FootSprintRight",
+                    "mode": "event",
+                    "description": "Right footstep while sprinting.",
+                    "example": "FootSprintRight",
+                    "source": "Vanilla event list, FF7 moveset"
+                },
+                {
+                    "name": "FootScuffLeft",
+                    "mode": "event",
+                    "description": "Left foot scuff sound, used for sneaking and small shuffles.",
+                    "example": "FootScuffLeft",
+                    "source": "Built-in Sneak Walk preset, FF7 moveset"
+                },
+                {
+                    "name": "FootScuffRight",
+                    "mode": "event",
+                    "description": "Right foot scuff sound.",
+                    "example": "FootScuffRight",
+                    "source": "Built-in Sneak Walk preset, FF7 moveset"
+                },
+                {
+                    "name": "SoundPlay.",
+                    "mode": "event",
+                    "description": "Plays the sound descriptor named after the dot. SoundPlay.WPNSwingUnarmed is the hand to hand swing sound.",
+                    "example": "SoundPlay.WPNSwingUnarmed",
+                    "source": "Relevant_Events.txt, MCO/ADXP template"
+                },
+                {
+                    "name": "weaponDraw",
+                    "mode": "event",
+                    "description": "Moment the weapon moves from the sheath to the hand in an equip animation.",
+                    "example": "weaponDraw",
+                    "source": "Built-in Weapon Draw preset, FF7 moveset"
+                },
+                {
+                    "name": "weaponSheathe",
+                    "mode": "event",
+                    "description": "Moment the weapon moves from the hand to the sheath in an unequip animation.",
+                    "example": "weaponSheathe",
+                    "source": "Built-in Weapon Sheathe preset, FF7 moveset"
+                },
+                {
+                    "name": "BeginWeaponDraw",
+                    "mode": "event",
+                    "description": "Start of a weapon draw. Listed in the vanilla events; exact use not documented here.",
+                    "example": "BeginWeaponDraw",
+                    "source": "Vanilla event list",
+                    "unverified": true
+                },
+                {
+                    "name": "bowDraw",
+                    "mode": "event",
+                    "description": "Bow string draw.",
+                    "example": "bowDraw",
+                    "source": "Built-in Bow Draw preset"
+                },
+                {
+                    "name": "BowRelease",
+                    "mode": "event",
+                    "description": "Bow release.",
+                    "example": "BowRelease",
+                    "source": "Built-in Bow Release preset, vanilla event list"
+                },
+                {
+                    "name": "arrowAttach",
+                    "mode": "event",
+                    "description": "Attaches the arrow to the hand. arrowDetach and arrowRelease are its companions.",
+                    "example": "arrowAttach",
+                    "source": "Vanilla event list",
+                    "unverified": true
+                },
+                {
+                    "name": "blockStart",
+                    "mode": "event",
+                    "description": "Built-in Block Start preset event. Also a behavior graph event in the vanilla list.",
+                    "example": "blockStart",
+                    "source": "Built-in Block Start preset"
+                },
+                {
+                    "name": "blockStop",
+                    "mode": "event",
+                    "description": "Built-in Block Stop preset event.",
+                    "example": "blockStop",
+                    "source": "Built-in Block Stop preset"
+                },
+                {
+                    "name": "BeginCastLeft",
+                    "mode": "event",
+                    "description": "Spell cast start for the left hand; BeginCastRight for the right. Built-in presets use CastStart and CastRelease.",
+                    "example": "BeginCastLeft",
+                    "source": "Vanilla event list",
+                    "unverified": true
+                },
+                {
+                    "name": "MRh_SpellFire_Event",
+                    "mode": "event",
+                    "description": "Right hand spell fire; MLh_SpellFire_Event for the left hand. Many more MRh_/MLh_ magic events are in the full list.",
+                    "example": "MRh_SpellFire_Event",
+                    "source": "Vanilla event list",
+                    "unverified": true
+                },
+                {
+                    "name": "AnimObjLoad.",
+                    "mode": "event",
+                    "description": "Loads the animation object named after the dot (for example AnimObjLoad.AnimObjectSkeletonKey). AnimObjDraw.<name> then puts it in the hand.",
+                    "example": "AnimObjLoad.AnimObjectSkeletonKey",
+                    "source": "Vanilla event list"
+                },
+                {
+                    "name": "AnimObjDraw.",
+                    "mode": "event",
+                    "description": "Draws a loaded animation object into the hand.",
+                    "example": "AnimObjDraw.AnimObjectSkeletonKey",
+                    "source": "Vanilla event list"
+                },
+                {
+                    "name": "EndAnimatedCamera",
+                    "mode": "event",
+                    "description": "Ends an animated camera. EndAnimatedCameraDelta is used next to it in your moveset.",
+                    "example": "EndAnimatedCamera",
+                    "source": "Vanilla event list, FF7 moveset",
+                    "unverified": true
+                },
+                {
+                    "name": "2_",
+                    "mode": "event",
+                    "description": "Prefix for paired animations. An annotation starting with 2_ belongs to the second actor in the pair, for example 2_HitFrame, 2_KillActor or 2_SoundPlay.<sound>.",
+                    "example": "2_HitFrame",
+                    "source": "Vanilla event list"
+                },
+                {
+                    "name": "KillActor",
+                    "mode": "event",
+                    "description": "Kills the target in a kill move. Decapitate, KillMoveEnd and PairEnd are related paired-animation events.",
+                    "example": "KillActor",
+                    "source": "Vanilla event list",
+                    "unverified": true
+                }
+            ]
+        },
+        {
+            "name": "MCO",
+            "intro": "Max Sick Combat (MCO / ADXP) attack chaining. Windows let the player chain into the next attack; PIE.@SGVI|MCO_nextattack sets which attack comes next. Your moveset writes some of these with a lowercase p (MCO_powerWinOpen); event names are not case sensitive. MCO Extension (MCO_Ext.dll + the mcoext patch, untested in game) adds hold-to-charge attacks with stages A-C and levels 1-3, and a stagger-attack slot. Its own annotations, MCO_Ext.<Command>|<args>, only reach the plugin from the MCO_Ext charge clips; inside MCO's own clips use the PIE form. MCO_ChargedAttack is MCO's own charge loop inside MCO_PowerAttack.hkx: since MCO_Ext sends attackRelease when Right Attack comes up, such loops now end on release. It also adds air attacks: a launcher, a five-slot air combo and dives, driven by the MCO_Ext.Air* marks.",
+            "entries": [
+                {
+                    "name": "MCO_WinOpen",
+                    "mode": "event",
+                    "description": "Opens the window to chain into the next attack.",
+                    "example": "MCO_WinOpen",
+                    "source": "MCO/ADXP template: Next Atk Open"
+                },
+                {
+                    "name": "MCO_WinClose",
+                    "mode": "event",
+                    "description": "Closes the next attack window.",
+                    "example": "MCO_WinClose",
+                    "source": "MCO/ADXP template: Next Atk Close"
+                },
+                {
+                    "name": "MCO_PowerWinOpen",
+                    "mode": "event",
+                    "description": "Opens the window to chain into the next power attack.",
+                    "example": "MCO_PowerWinOpen",
+                    "source": "MCO/ADXP template: Next Pwr Atk Open"
+                },
+                {
+                    "name": "MCO_PowerWinClose",
+                    "mode": "event",
+                    "description": "Closes the next power attack window.",
+                    "example": "MCO_PowerWinClose",
+                    "source": "MCO/ADXP template: Next Pwr Atk Close"
+                },
+                {
+                    "name": "MCO_TransitionOpen",
+                    "mode": "event",
+                    "description": "Opens the window to transition into an attack.",
+                    "example": "MCO_TransitionOpen",
+                    "source": "MCO/ADXP template: Trans to Atk Open"
+                },
+                {
+                    "name": "MCO_TransitionClose",
+                    "mode": "event",
+                    "description": "Closes the transition to attack window.",
+                    "example": "MCO_TransitionClose",
+                    "source": "MCO/ADXP template: Trans to Atk Close"
+                },
+                {
+                    "name": "MCO_PowerTransitionOpen",
+                    "mode": "event",
+                    "description": "Opens the window to transition into a power attack.",
+                    "example": "MCO_PowerTransitionOpen",
+                    "source": "MCO/ADXP template: Trans to Pwr Atk Open"
+                },
+                {
+                    "name": "MCO_PowerTransitionClose",
+                    "mode": "event",
+                    "description": "Closes the transition to power attack window. The attached template maps 'Trans to Pwr Atk Close' to MCO_PowerTransitionOpen, which looks like a typo in the template.",
+                    "example": "MCO_PowerTransitionClose",
+                    "source": "MCO/ADXP template (corrected)",
+                    "unverified": true
+                },
+                {
+                    "name": "MCO_ChargedAttack",
+                    "mode": "event",
+                    "description": "Marks a charged power attack.",
+                    "example": "MCO_ChargedAttack",
+                    "source": "MCO/ADXP template: Charged Pwr Atk"
+                },
+                {
+                    "name": "MCO_InputBuffer",
+                    "mode": "event",
+                    "description": "Listed in the MCO/ADXP template without a description. Commonly placed where attack input starts being buffered for the next window.",
+                    "example": "MCO_InputBuffer",
+                    "source": "MCO/ADXP template",
+                    "unverified": true
+                },
+                {
+                    "name": "MCO_Recovery",
+                    "mode": "event",
+                    "description": "Allows the attack to be cancelled into movement from this point, when MCO Universal Support is installed. Used in 7 of your moveset clips.",
+                    "example": "MCO_Recovery",
+                    "source": "MCO/ADXP template, FF7 moveset, user note (MCO Universal Support)"
+                },
+                {
+                    "name": "PIE.@SGVF|MCO_AttackSpeed|",
+                    "mode": "event",
+                    "description": "Sets the MCO attack speed float graph variable through Payload Interpreter. Put the speed after the last bar.",
+                    "example": "PIE.@SGVF|MCO_AttackSpeed|1.0",
+                    "source": "MCO/ADXP template: ADXP Atk Speed"
+                },
+                {
+                    "name": "PIE.@SGVI|MCO_nextattack|",
+                    "mode": "event",
+                    "description": "Sets which attack plays next when the player chains from this one. Put the attack number after the last bar.",
+                    "example": "PIE.@SGVI|MCO_nextattack|2",
+                    "source": "MCO/ADXP template: Set next atk"
+                },
+                {
+                    "name": "PIE.@SGVI|MCO_nextpowerattack|",
+                    "mode": "event",
+                    "description": "Sets which power attack plays next when the player chains from this one.",
+                    "example": "PIE.@SGVI|MCO_nextpowerattack|2",
+                    "source": "MCO/ADXP template: Set next pwr atk"
+                },
+                {
+                    "name": "MCO_Ext.ChargeLevel|N",
+                    "mode": "event",
+                    "insert": "MCO_Ext.ChargeLevel|2",
+                    "example": "MCO_Ext.ChargeLevel|2",
+                    "description": "Sets the charge level, 1 to 3. The level picks the release clip (MCO_Charge<stage>Release<level>). Every stage starts at level 1. Only in MCO_Ext charge clips; inside MCO's own clips use PIE.@SGVI|MCO_Ext_ChargeLevel|N.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "MCO_Ext.ChargeLevel|+1",
+                    "mode": "event",
+                    "insert": "MCO_Ext.ChargeLevel|+1",
+                    "example": "MCO_Ext.ChargeLevel|+1",
+                    "description": "Raises the charge level by one, capped at 3, so a single loop clip can count up a level each cycle.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "PIE.@SGVI|MCO_Ext_ChargeLevel|",
+                    "mode": "event",
+                    "insert": "PIE.@SGVI|MCO_Ext_ChargeLevel|2",
+                    "example": "PIE.@SGVI|MCO_Ext_ChargeLevel|2",
+                    "description": "The same as MCO_Ext.ChargeLevel|N, through Payload Interpreter. Needed inside MCO's own clips, for example an MCO power-attack loop clip with MCO_ChargedAttack, because MCO's behavior files have no MCO_Ext event. Put the level after the last bar.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "MCO_Ext.ChargeStage|B",
+                    "mode": "event",
+                    "insert": "MCO_Ext.ChargeStage|B",
+                    "example": "MCO_Ext.ChargeStage|B",
+                    "description": "Moves the charge to the next stage, A to B to C, one at a time (|B, |C, or |Next). Put it in a stage's start or loop clip, for example at the end of the A loop. The level starts again at 1. It also tells the plugin this moveset has that stage.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "MCO_Ext.ChargeLoop|0",
+                    "mode": "event",
+                    "insert": "MCO_Ext.ChargeLoop|0",
+                    "example": "MCO_Ext.ChargeLoop|0",
+                    "description": "Goes at frame 0 of a stage's start clip. |0: this moveset's stage has no loop clip, so the start releases on its own 0.15 s before its end if the button is still held, and letting go earlier releases at once. |1: it has one. Without it, the default comes from whether a base loop file exists.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "MCO_Ext.ChargeMaxLevel|N",
+                    "mode": "event",
+                    "insert": "MCO_Ext.ChargeMaxLevel|3",
+                    "example": "MCO_Ext.ChargeMaxLevel|2",
+                    "description": "Optional cap on the release level for this moveset. Goes in any charge clip.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "Charge clip slots",
+                    "mode": "info",
+                    "description": "Files in meshes\\actors\\character\\animations, or OAR replacements of them. Letters are stages, numbers are levels. Stage A: MCO_ChargeStart (start), MCO_ChargeLoop (loop, optional). Stage B: MCO_ChargeB, MCO_ChargeBLoop. Stage C: MCO_ChargeC, MCO_ChargeCLoop. Releases: MCO_Charge<stage>Release<level>, for example MCO_ChargeARelease1 or MCO_ChargeBRelease2. Hold the power attack key (Simple Power Attack's key, INI iPowerKey) 0.25 s by default (fHoldTime; the launcher's fRiseHoldTime is a separate setting, also 0.25 s by default; both tunable in the SKSE Menu Framework section \"MCO Extension\") into the power attack to start the charge; a tap plays the normal power attack. Holding Right Attack in a light attack now starts the launcher (MCO_AirRise) instead. A start hands over to its loop 0.15 s before its end; MCO_Ext adds that trigger itself. On release the game's power-attack action runs, so the hit gets power attack data. Annotate releases like MCO attacks (MCO_WinOpen/Close, MCO_PowerWinOpen/Close, HitFrame, Precision). The behavior adds attackStop 0.1 s before the end and MCO_InputBuffer at 0.2 s, so do not place those yourself.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "Stagger attack slots",
+                    "mode": "info",
+                    "description": "MCO_StaggerAttack (a tap) and MCO_StaggerPowerAttack (a hold) in meshes\\actors\\character\\animations. They play when the player attacks out of a Modern Stagger Lock recovery window (MSL_RecovWinOpen to MSL_RecovWinClose in the stagger clip). Annotate them like MCO attacks; they chain into MCO's attacks through the normal windows.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "Example: Power Cleave charge, MCO_ChargeLoop",
+                    "mode": "example",
+                    "description": "Power Cleave, 30 fps, stages A and B. MCO_ChargeStart: sounds and effects only. MCO_ChargeLoop: the line below, which moves the charge to stage B at the end of the A loop. MCO_ChargeARelease1: the usual MCO attack set. MCO_ChargeB, MCO_ChargeBLoop and MCO_ChargeBRelease1: as for stage A. Copy gives only the MCO_ChargeLoop line.",
+                    "timeline": [
+                        [
+                            0.9667,
+                            "MCO_Ext.ChargeStage|B",
+                            "MCO_ChargeLoop: move to stage B at the end of the A loop."
+                        ]
+                    ],
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "Example: Blade Beam charge, MCO_ChargeStart",
+                    "mode": "example",
+                    "description": "Blade Beam, 60 fps: one start clip with three levels and no loop. The lines below go in MCO_ChargeStart; MCO_ChargeARelease1, 2 and 3 carry the usual MCO attack set. In a start clip without a loop, every level mark must come before 0.15 s from the end, or the automatic release happens first.",
+                    "timeline": [
+                        [
+                            0.0,
+                            "MCO_Ext.ChargeLoop|0",
+                            "No loop clip for this stage."
+                        ],
+                        [
+                            0.983,
+                            "MCO_Ext.ChargeLevel|2",
+                            "Held this long: level 2."
+                        ],
+                        [
+                            2.817,
+                            "MCO_Ext.ChargeLevel|3",
+                            "Held this long: level 3. Must be before end - 0.15 s."
+                        ]
+                    ],
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md"
+                },
+                {
+                    "name": "MCO_Ext.AirHang",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AirHang",
+                    "example": "MCO_Ext.AirHang",
+                    "description": "From this frame a slow fall (gravity off, 20 units/s down by default, fHangFallSpeed; juggled NPCs hang at fJuggleFallSpeed, also 20; both tunable in the SKSE Menu Framework section \"MCO Extension\"), so the air attack hangs. Never a held height: a zero-speed hold puts the controller on the ground and the game plays the landing in mid-air. Frame 0 of air attacks; on a launcher, where its rise tops out.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.AirFall",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AirFall",
+                    "example": "MCO_Ext.AirFall",
+                    "description": "Normal falling resumes. Put it on Rebirth's CharacterFall frame, or leave it out to hang until the clip ends.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.AirRise",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AirRise",
+                    "example": "MCO_Ext.AirRise",
+                    "description": "The launcher leaves the ground here: the plugin puts the controller into a jump, then follows the clip's rise (fRiseHeight). Place it on the frame the root starts rising.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.Launch",
+                    "mode": "event",
+                    "insert": "MCO_Ext.Launch",
+                    "example": "MCO_Ext.Launch",
+                    "description": "Targets hit from here until Collision_AttackEnd are lifted to the player's height and juggled. On the launcher's first hit frame.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.AirDive",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AirDive",
+                    "example": "MCO_Ext.AirDive",
+                    "description": "A fast fall straight down from here (fDiveSpeed, 1600) until the ground. Used by the dive slots, for example at the end of aerial Braver's wind-up.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.AirHoming|1",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AirHoming|1",
+                    "example": "MCO_Ext.AirHoming|1",
+                    "description": "Between MCO_Ext.AirHoming|1 and MCO_Ext.AirHoming|0 the player's height follows the target (Rebirth's TargetCorrectionHeight window). Height only: facing is turned by Quick Actions or TDM, never by MCO_Ext.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.AirHoming|0",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AirHoming|0",
+                    "example": "MCO_Ext.AirHoming|0",
+                    "description": "Ends the height-homing window opened by MCO_Ext.AirHoming|1.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.AnimDriven|1",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AnimDriven|1",
+                    "example": "MCO_Ext.AnimDriven|1",
+                    "description": "In an air clip, from this mark the clip's own root motion (its AMR animmotion keys) moves the player: the air state turns bAnimationDriven on, and MCO_Ext writes no velocity, only keeps gravity off and the fall timer at 0. It ends at MCO_Ext.AnimDriven|0, the next air move, or the end of the move. Use it where a launcher's or air attack's baked rise or travel should carry the player: |1 on the frame the root starts moving. The INI [Air] bAnimDriven (menu: \"Clip root motion where marked\") switches these marks off.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.AnimDriven|0",
+                    "mode": "event",
+                    "insert": "MCO_Ext.AnimDriven|0",
+                    "example": "MCO_Ext.AnimDriven|0",
+                    "description": "Ends the stretch opened by MCO_Ext.AnimDriven|1: place it where the plugin's hang should take over again.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.Counter|1",
+                    "mode": "event",
+                    "insert": "MCO_Ext.Counter|1",
+                    "example": "MCO_Ext.Counter|1",
+                    "description": "Arms the air counter: a hit taken while armed triggers it (Counterstance stance clips). MCO_Ext.Counter|0 clears it. Planned: the plugin does not read this mark yet.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "MCO_Ext.JustGuard|1",
+                    "mode": "event",
+                    "insert": "MCO_Ext.JustGuard|1",
+                    "example": "MCO_Ext.JustGuard|1",
+                    "description": "Opens the perfect-guard window inside the Counterstance stance (Rebirth's BattleJustGuard); MCO_Ext.JustGuard|0 closes it. Planned: the plugin does not read this mark yet.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "PIE.@SGVI|MCO_Ext_AirNextAttack|",
+                    "mode": "event",
+                    "insert": "PIE.@SGVI|MCO_Ext_AirNextAttack|2",
+                    "example": "PIE.@SGVI|MCO_Ext_AirNextAttack|2",
+                    "description": "The air combo slot that plays next (1 to 5), the air counterpart of PIE.@SGVI|MCO_nextattack|, kept apart so the ground combo is not disturbed. With preHitFrame, one frame before the first swing. Put the slot after the last bar.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "Air clip slots",
+                    "mode": "info",
+                    "description": "All in meshes\\actors\\character\\animations, and OAR may replace them per moveset. MCO_AirRise: the launcher, Right Attack held 0.25 s by default (fRiseHoldTime, tunable in the SKSE Menu Framework section \"MCO Extension\") in any ground attack, or the event MCO_Ext_AirRise from another mod. MCO_AirAttack1 to 5: Right Attack in mid-air; the next slot (MCO_Ext_AirNextAttack, else +1) plays inside MCO_WinOpen..MCO_WinClose, earlier presses wait for the window. MCO_DiveStart, MCO_DiveLoop, MCO_DiveLandLow: started by other mods with the graph event MCO_Ext_DiveStart (for example Quick Actions' aerial Braver); the loop runs until the ground.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "Air clips and other annotations",
+                    "mode": "info",
+                    "description": "MCO_WinOpen, MCO_WinClose, MCO_Recovery and the MTA_ marks work in air clips too: the mcoext patch registers them in 0_master. Precision Collision_*, weaponSwing, HitFrame, SoundPlay and PIE. were already registered there. Rob's rule: in the air the player and juggled NPCs are always falling and never land until they touch the ground.",
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                },
+                {
+                    "name": "Example: air attack 1 (MCO_AirAttack1 = B_NAttackJ01_0)",
+                    "mode": "example",
+                    "description": "One air combo clip at 30 fps: hang from frame 0 with height homing until the hit, the usual MCO and Precision set, and the normal fall resuming at Rebirth's CharacterFall frame.",
+                    "timeline": [
+                        [
+                            0.0,
+                            "Collision_AttackStart",
+                            "Precision requires it at 0.0 s."
+                        ],
+                        [
+                            0.0,
+                            "MCO_Ext.AirHang",
+                            "Slow fall from the first frame."
+                        ],
+                        [
+                            0.0,
+                            "MCO_Ext.AirHoming|1",
+                            "Height follows the target."
+                        ],
+                        [
+                            0.167,
+                            "preHitFrame",
+                            ""
+                        ],
+                        [
+                            0.167,
+                            "CastOKStart",
+                            ""
+                        ],
+                        [
+                            0.167,
+                            "PIE.@SGVF|MCO_AttackSpeed|1.0",
+                            ""
+                        ],
+                        [
+                            0.167,
+                            "PIE.@SGVI|MCO_Ext_AirNextAttack|2",
+                            "Air slot 2 plays next."
+                        ],
+                        [
+                            0.2,
+                            "weaponSwing",
+                            ""
+                        ],
+                        [
+                            0.2,
+                            "SoundPlay.FF7R_se_B_NAttack",
+                            ""
+                        ],
+                        [
+                            0.233,
+                            "Collision_Add.Node(WEAPON)|ID(1)|Scale(1.0)",
+                            ""
+                        ],
+                        [
+                            0.233,
+                            "MTA_ArriveBy",
+                            ""
+                        ],
+                        [
+                            0.233,
+                            "HitFrame",
+                            ""
+                        ],
+                        [
+                            0.233,
+                            "MCO_Ext.AirHoming|0",
+                            "Homing ends at the hit."
+                        ],
+                        [
+                            0.333,
+                            "Collision_Remove.Node(WEAPON)",
+                            ""
+                        ],
+                        [
+                            0.367,
+                            "Collision_AttackEnd",
+                            ""
+                        ],
+                        [
+                            0.367,
+                            "MCO_WinOpen",
+                            ""
+                        ],
+                        [
+                            0.633,
+                            "MCO_Ext.AirFall",
+                            "Rebirth's CharacterFall frame."
+                        ],
+                        [
+                            0.733,
+                            "MCO_WinClose",
+                            ""
+                        ]
+                    ],
+                    "unverified": true,
+                    "source": "MCO Extension, E:\\Skyrim Animation\\SKSE\\MCO_Ext\\README.md (Air states, Air annotations)"
+                }
+            ]
+        },
+        {
+            "name": "Precision",
+            "intro": "Precision attack collisions. Events are Collision_<name>, with payload parameters after a dot, separated by |. Collision_AttackStart has to be at 0.0s. Use 'Use in Manual Field' on a parameter to append it to a Collision_ line already in the field. Payload parameter names are not case sensitive (node(), id(), noRecoil all work); node names are.",
+            "entries": [
+                {
+                    "name": "Example attack setup",
+                    "mode": "example",
+                    "description": "A full attack from the Precision docs. The attack itself is arbitrary; it shows two capsules sharing an ID (a twinblade: hits each target once even if both capsules touch it), a NoRecoil capsule, a left hand capsule without an ID, and removing them one by one before Collision_AttackEnd. The docs' SkySA lines are left out. Copy puts it on the clipboard in hkanno anno.txt format.",
+                    "timeline": [
+                        [
+                            0.0,
+                            "Collision_AttackStart",
+                            "Right at the beginning."
+                        ],
+                        [
+                            0.233,
+                            "preHitFrame",
+                            "Vanilla event."
+                        ],
+                        [
+                            0.35,
+                            "Collision_Add.Node(WEAPON)|ID(1)|Scale(1.5)",
+                            "Capsule on the WEAPON node at 1.5x scale."
+                        ],
+                        [
+                            0.35,
+                            "Collision_Add.node(WEAPON)|id(1)|noRecoil|rotation(180, 0, 180)",
+                            "Second capsule pointing the other way, like a twinblade. Same ID, so the attack hits each target once. NoRecoil: this capsule never causes a recoil."
+                        ],
+                        [
+                            0.4,
+                            "Collision_Add.node(NPC L Hand [LHnd])|scale(3.5)",
+                            "Capsule on the left hand node at 3.5x scale. No ID."
+                        ],
+                        [
+                            0.4,
+                            "weaponSwing",
+                            "Vanilla event. Because Collision_AttackStart is present, this does not add a capsule."
+                        ],
+                        [
+                            0.5,
+                            "Collision_Remove.node(WEAPON)",
+                            "Removes the first collision on that node."
+                        ],
+                        [
+                            0.5,
+                            "HitFrame",
+                            "Vanilla event."
+                        ],
+                        [
+                            0.57,
+                            "CastOKStart",
+                            "Vanilla event."
+                        ],
+                        [
+                            0.65,
+                            "Collision_Remove.node(WEAPON)",
+                            "Removes the other WEAPON collision. Collision_Remove.id(1) would have removed both at once."
+                        ],
+                        [
+                            0.69,
+                            "Collision_Remove.node(NPC L Hand [LHnd])",
+                            "Removes the left hand capsule."
+                        ],
+                        [
+                            0.7,
+                            "Collision_AttackEnd",
+                            "The attack has ended. Also removes any colliders still added; here they are already gone."
+                        ],
+                        [
+                            1.33,
+                            "attackStop",
+                            "Vanilla event."
+                        ]
+                    ],
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Collision_AttackStart",
+                    "mode": "event",
+                    "description": "HAS TO BE AT 0.0s. Tells Precision the animation supports it, and that weaponSwing should be ignored for attack collisions.",
+                    "example": "Collision_AttackStart",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Collision_Add",
+                    "mode": "event",
+                    "description": "Adds a collision. Required payload: Node(). Use WEAPON for the right hand weapon and SHIELD for the left hand weapon (node names in the character's skeleton.nif), or other node names for hands, feet, head and so on.",
+                    "example": "Collision_Add.Node(WEAPON)|ID(1)|Scale(1.0)",
+                    "insert": "Collision_Add.Node(WEAPON)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Collision_Remove",
+                    "mode": "event",
+                    "description": "Removes a collision. Required payload: Node() or ID(). Node() removes only the first collision on that node; ID() removes all collisions with that ID.",
+                    "example": "Collision_Remove.Node(WEAPON)",
+                    "insert": "Collision_Remove.Node(WEAPON)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Collision_ClearTargets",
+                    "mode": "event",
+                    "description": "Resets the already-hit targets of an active collision so it can hit them again. Required payload: Node() or ID(). Only for attacks meant to hit multiple times.",
+                    "example": "Collision_ClearTargets.Node(WEAPON)",
+                    "insert": "Collision_ClearTargets.Node(WEAPON)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Collision_Cancel",
+                    "mode": "event",
+                    "description": "Removes all attack collisions for the actor. The author notes you probably don't need it.",
+                    "example": "Collision_Cancel",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Collision_AttackEnd",
+                    "mode": "event",
+                    "description": "At the end of the attack, after the last collision is removed. Also removes all added collisions for the actor. Not strictly required, but without it hitstop duration breaks because hit counts stack across combo'd attacks.",
+                    "example": "Collision_AttackEnd",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Node()",
+                    "mode": "param",
+                    "insert": "Node(WEAPON)",
+                    "description": "Parent node (bone) of the collision. Required in Collision_Add.",
+                    "example": "Node(NPC R Hand [RHnd])",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "ID()",
+                    "mode": "param",
+                    "insert": "ID(1)",
+                    "description": "Collision ID. Collisions sharing an ID share their hit target list, so the attack hits each target once no matter which capsule touches it. Use for collisions spanning multiple bones, like a dragon tail swipe.",
+                    "example": "ID(1)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "NoRecoil",
+                    "mode": "param",
+                    "insert": "NoRecoil",
+                    "description": "Collision_Add only. The collision never causes a static hit recoil, even when that feature is enabled.",
+                    "example": "NoRecoil",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "NoTrail",
+                    "mode": "param",
+                    "insert": "NoTrail",
+                    "description": "Collision_Add only. The collision never creates a trail, even when trails are enabled.",
+                    "example": "NoTrail",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "TrailUseTrueLength",
+                    "mode": "param",
+                    "insert": "TrailUseTrueLength",
+                    "description": "Collision_Add only. The trail uses the collision's length instead of the weapon mesh length. Useful for attacks magically longer than the weapon.",
+                    "example": "TrailUseTrueLength",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "WeaponTip",
+                    "mode": "param",
+                    "insert": "WeaponTip",
+                    "description": "Collision_Add only, WEAPON/SHIELD nodes only. The capsule root starts at the weapon tip instead of the hand. With a shared ID and DamageMult it makes a sweet spot for rapiers, spears and scythes.",
+                    "example": "WeaponTip",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "DamageMult()",
+                    "mode": "param",
+                    "insert": "DamageMult(1.5)",
+                    "description": "Collision_Add only. Damage multiplier for hits from this collision, for combo finishers or a 0.5 on a quick double hit.",
+                    "example": "DamageMult(1.5)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Length()",
+                    "mode": "param",
+                    "insert": "Length(50)",
+                    "description": "Collision_Add only. Overrides the parent node's capsule length.",
+                    "example": "Length(50)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "LengthMult()",
+                    "mode": "param",
+                    "insert": "LengthMult(1.5)",
+                    "description": "Collision_Add only. Multiplies the parent node's capsule length.",
+                    "example": "LengthMult(1.5)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Radius()",
+                    "mode": "param",
+                    "insert": "Radius(25.5)",
+                    "description": "Collision_Add only. Overrides the parent node's capsule radius.",
+                    "example": "Radius(25.5)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "RadiusMult()",
+                    "mode": "param",
+                    "insert": "RadiusMult(1.5)",
+                    "description": "Collision_Add only. Multiplies the parent node's capsule radius.",
+                    "example": "RadiusMult(1.5)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Duration()",
+                    "mode": "param",
+                    "insert": "Duration(0.5)",
+                    "description": "Collision_Add only. Removes the capsule after this many seconds. Without it you remove the collision with Collision_Remove, which the author recommends instead.",
+                    "example": "Duration(0.5)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Rotation()",
+                    "mode": "param",
+                    "insert": "Rotation(90, 0, 90)",
+                    "description": "Collision_Add only. Local rotation of the capsule in euler angles.",
+                    "example": "Rotation(90, 0, 90)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Translation()",
+                    "mode": "param",
+                    "insert": "Translation(0, -25, -25)",
+                    "description": "Collision_Add only. Local translation of the capsule. The docs' example says Rotation(0, -25, -25), which is a typo for Translation.",
+                    "example": "Translation(0, -25, -25)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "Scale()",
+                    "mode": "param",
+                    "insert": "Scale(2)",
+                    "description": "Collision_Add only. Uniform local scale of the capsule.",
+                    "example": "Scale(2)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "GroundShake()",
+                    "mode": "param",
+                    "insert": "GroundShake(30, 0.3, 40)",
+                    "description": "Collision_Add only. Camera shake (strength, length, frequency) when the attack hits the ground.",
+                    "example": "GroundShake(30, 0.3, 40)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "TrailLifetimeMult()",
+                    "mode": "param",
+                    "insert": "TrailLifetimeMult(1.5)",
+                    "description": "Collision_Add only. Trail lifetime multiplier. Setting it skips the trail override from the .toml config, so combine it with the other trail overrides.",
+                    "example": "TrailLifetimeMult(1.5)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "TrailBaseColorOverride()",
+                    "mode": "param",
+                    "insert": "TrailBaseColorOverride(1, 0.35, 0.1, 1)",
+                    "description": "Collision_Add only. Overrides the trail color (red, green, blue, alpha).",
+                    "example": "TrailBaseColorOverride(1, 0.35, 0.1, 1)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "TrailBaseColorScaleMult()",
+                    "mode": "param",
+                    "insert": "TrailBaseColorScaleMult(2.5)",
+                    "description": "Collision_Add only. Overrides the trail color scale multiplier.",
+                    "example": "TrailBaseColorScaleMult(2.5)",
+                    "source": "Precision docs"
+                },
+                {
+                    "name": "TrailMeshOverride()",
+                    "mode": "param",
+                    "insert": "TrailMeshOverride(Effects/WeaponTrails/AttackTrailMagic.nif)",
+                    "description": "Collision_Add only. Overrides the trail mesh. Your moveset uses Effects/NickNak/Cloud/ClodHtrail.nif.",
+                    "example": "TrailMeshOverride(Effects/NickNak/Cloud/ClodHtrail.nif)",
+                    "source": "Precision docs, FF7 moveset"
+                }
+            ]
+        },
+        {
+            "name": "Payload Interpreter",
+            "intro": "Payload Interpreter runs instructions written as the payload of an annotation: everything after the first dot. PIE.<instruction> is the usual carrier, and any annotation can carry one (weaponSwing.@CAST|...). Custom $names are defined in SKSE/PayloadInterpreter/Config/*.ini. Prefix ![seconds] to run an instruction later.",
+            "entries": [
+                {
+                    "name": "@SGVB",
+                    "mode": "payload",
+                    "insert": "@SGVB|variable|1",
+                    "description": "Sets a boolean behavior graph variable: @SGVB|(string)graph variable|(bool)value.",
+                    "example": "PIE.@SGVB|bMyVariable|1",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@SGVF",
+                    "mode": "payload",
+                    "insert": "@SGVF|variable|1.0",
+                    "description": "Sets a float behavior graph variable: @SGVF|(string)graph variable|(float)value.",
+                    "example": "PIE.@SGVF|MCO_AttackSpeed|1.0",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@SGVI",
+                    "mode": "payload",
+                    "insert": "@SGVI|variable|1",
+                    "description": "Sets an integer behavior graph variable: @SGVI|(string)graph variable|(int)value.",
+                    "example": "PIE.@SGVI|MCO_nextattack|2",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@CASTSPELL",
+                    "mode": "payload",
+                    "insert": "@CAST|0x12FD0|Skyrim.esm|1|1|0|0|0|0|0|0|0",
+                    "description": "Casts a spell. Parameters: spell formID | plugin | effectiveness | magnitude | self-targeting | health requirement | health cost | stamina requirement | stamina cost | magicka requirement | magicka cost. @CAST is the short form.",
+                    "example": "weaponSwing.@CAST|0x12FD0|Skyrim.esm|1|1|0|0|0|0|0|20|20",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@APPLYSPELL",
+                    "mode": "payload",
+                    "insert": "@APPLYSPELL|0x12FD0|Skyrim.esm",
+                    "description": "Applies a spell's effect instantly: @APPLYSPELL|spell formID|plugin.",
+                    "example": "PIE.@APPLYSPELL|0x12FD0|Skyrim.esm",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@UNAPPLYSPELL",
+                    "mode": "payload",
+                    "insert": "@UNAPPLYSPELL|0x12FD0|Skyrim.esm",
+                    "description": "Removes a spell's effect: @UNAPPLYSPELL|spell formID|plugin.",
+                    "example": "PIE.@UNAPPLYSPELL|0x12FD0|Skyrim.esm",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@SETGHOST",
+                    "mode": "payload",
+                    "insert": "@SETGHOST|1",
+                    "description": "Makes the actor invincible (ghost) when 1, normal when 0.",
+                    "example": "PIE.@SETGHOST|1",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@PLAYPARTICLE",
+                    "mode": "payload",
+                    "insert": "@PLAYPARTICLE|path/effect.nif|3|1|0|4U|0|0|0",
+                    "description": "Plays a .nif particle: @PLAYPARTICLE|nif path|body part index|scale|play time|flags|X offset|Y offset|Z offset. Body part index: 0 head, 1 hair, 2 body, 3 hands, 4 forearms, 5 amulet, 6 ring, 7 feet, 8 calves, 9 shield, 10 tail, 11 long hair, 12 circlet, 13 ears, 20 decapitate head, 21 decapitate, 31 FX01, 32 hand to hand melee, 33 one hand sword, 34 dagger, 35 axe, 36 mace, 37 two hand melee, 38 bow, 39 staff, 40 crossbow, 41 quiver. The README does not explain the flags value; its examples use 4U.",
+                    "example": "PIE.@PLAYPARTICLE|ValhallaCombat/impactShieldRoot.nif|3|1|0|4U|0|50|50",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "@CAMSHAKE",
+                    "mode": "payload",
+                    "insert": "@CAMSHAKE|1|0.5",
+                    "description": "Camera shake. Appears in the README's .ini example (@CAMSHAKE|1|0.5 and @CAMSHAKE|2|5) but is not in its instruction list, so its two parameters are not named.",
+                    "example": "PIE.@CAMSHAKE|1|0.5",
+                    "source": "Payload Interpreter README (.ini example)",
+                    "unverified": true
+                },
+                {
+                    "name": "![seconds]",
+                    "mode": "payload",
+                    "insert": "![0.5]@SETGHOST|0",
+                    "description": "Runs the instruction after a delay in seconds.",
+                    "example": "PIE.![5]@SETGHOST|0",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "$custom",
+                    "mode": "payload",
+                    "insert": "$name",
+                    "description": "Runs a user-defined instruction from SKSE/PayloadInterpreter/Config/*.ini, where one $name can map to several native instructions (one line each, e.g. $swordFlame = @CAST|...).",
+                    "example": "PIE.$DrgSpk",
+                    "source": "Payload Interpreter README"
+                },
+                {
+                    "name": "$GndImpt",
+                    "mode": "payload",
+                    "insert": "$GndImpt",
+                    "description": "Your Cloud moveset: casts spell 0x000D71 from CloudMoveSet.esp on self.",
+                    "example": "PIE.$GndImpt",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$DrgSpk",
+                    "mode": "payload",
+                    "insert": "$DrgSpk",
+                    "description": "Your Cloud moveset: casts spell 0x000D74 from CloudMoveSet.esp on self.",
+                    "example": "PIE.$DrgSpk",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$GndDst",
+                    "mode": "payload",
+                    "insert": "$GndDst",
+                    "description": "Your Cloud moveset: casts spell 0x000D6E from CloudMoveSet.esp on self.",
+                    "example": "PIE.$GndDst",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$AoeFX",
+                    "mode": "payload",
+                    "insert": "$AoeFX",
+                    "description": "Your Cloud moveset: casts spell 0x000D66 from CloudMoveSet.esp on self.",
+                    "example": "PIE.$AoeFX",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$AoeDst",
+                    "mode": "payload",
+                    "insert": "$AoeDst",
+                    "description": "Your Cloud moveset: casts spell 0x000D6B from CloudMoveSet.esp on self.",
+                    "example": "PIE.$AoeDst",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$SpkBrt",
+                    "mode": "payload",
+                    "insert": "$SpkBrt",
+                    "description": "Your Cloud moveset: casts spell 0x000D77 from CloudMoveSet.esp on self. One moveset clip writes Spk.$SpkBrt, which Payload Interpreter only runs if it reads payloads on any annotation.",
+                    "example": "PIE.$SpkBrt",
+                    "source": "CloudMoveSet.ini, FF7 moveset"
+                },
+                {
+                    "name": "$HvyRng",
+                    "mode": "payload",
+                    "insert": "$HvyRng",
+                    "description": "Your Cloud moveset: casts spell 0x000D6E from CloudMoveSet.esp on self (the same spell as $GndDst).",
+                    "example": "PIE.$HvyRng",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$HvyRngL",
+                    "mode": "payload",
+                    "insert": "$HvyRngL",
+                    "description": "Your Cloud moveset: casts spell 0x000D7C from CloudMoveSet.esp on self.",
+                    "example": "PIE.$HvyRngL",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$Beserk",
+                    "mode": "payload",
+                    "insert": "$Beserk",
+                    "description": "Your Cloud moveset: casts spell 0x000D7D from CloudMoveSet.esp on self.",
+                    "example": "PIE.$Beserk",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$BeserkFX",
+                    "mode": "payload",
+                    "insert": "$BeserkFX",
+                    "description": "Your Cloud moveset: casts spell 0x000D88 from CloudMoveSet.esp on self.",
+                    "example": "PIE.$BeserkFX",
+                    "source": "CloudMoveSet.ini"
+                },
+                {
+                    "name": "$cpHit",
+                    "mode": "payload",
+                    "insert": "$cpHit",
+                    "description": "Your Cloud moveset: casts spell 0x000D90 from CloudMoveSet.esp on self.",
+                    "example": "PIE.$cpHit",
+                    "source": "CloudMoveSet.ini"
+                }
+            ]
+        },
+        {
+            "name": "Move To Attacker",
+            "intro": "Your Move To Attacker plugin (MoveToAttacker.dll) lerps the player toward the enemy in the held direction during an attack. It reads these four annotations straight from the animation file, like animmotion, so the behavior graph needs no events with these names and no behavior patch. Names are not case sensitive. The plugin also uses weaponSwing, HitFrame and animmotion. MTA_Far, MTA_Close, MTA_LerpDistance, MTA_Lerping and MTA_Arrived are Open Animation Replacer conditions, not annotations. An attack with several swings gets one MTA_LerpAgain and one MTA_ArriveBy per later swing; that includes the later members of a Seq entry, which export as one clip.",
+            "entries": [
+                {
+                    "name": "Example: gap closer attack",
+                    "mode": "example",
+                    "description": "The annotations on your Greatsword Gap Closer Attack clip (mco_attack1 in the FF7 Cloud Animations OAR folder). MTA_ArriveBy sits where the weapon collision starts, so the lerp aims to have the player in range by then, not by weaponSwing or HitFrame. Only the lines the plugin reads are shown.",
+                    "timeline": [
+                        [
+                            0.2,
+                            "weaponSwing",
+                            "Makes the clip count as an attack. Without MTA_ArriveBy this or HitFrame would be the arrival moment."
+                        ],
+                        [
+                            0.466667,
+                            "MTA_ArriveBy",
+                            "Be in range by here, for this clip. Overrides the 'Be in range by' setting."
+                        ],
+                        [
+                            0.5,
+                            "HitFrame",
+                            "Vanilla hit check."
+                        ]
+                    ],
+                    "source": "FF7 Cloud Animations, Greatsword Gap Closer Attack"
+                },
+                {
+                    "name": "Example: two swings in one clip",
+                    "mode": "example",
+                    "description": "A two-swing attack. Swing 1 uses the usual marks. Swing 2 gets MTA_LerpAgain where the body starts toward it and its own MTA_ArriveBy on its Collision_Add frame. weaponSwing appears once per exported clip, so the second swing has none and its lerp relies on that MTA_ArriveBy. The later members of a Seq entry are treated the same way, because they export as later swings of one clip.",
+                    "timeline": [
+                        [
+                            0.2,
+                            "weaponSwing",
+                            "Once per exported clip."
+                        ],
+                        [
+                            0.466667,
+                            "Collision_Add.Node(WEAPON)|ID(1)|Scale(1.0)",
+                            "Swing 1 capsule."
+                        ],
+                        [
+                            0.466667,
+                            "MTA_ArriveBy",
+                            "Swing 1: be in range by here."
+                        ],
+                        [
+                            0.5,
+                            "HitFrame",
+                            "Swing 1 peak."
+                        ],
+                        [
+                            0.6,
+                            "Collision_Remove.Node(WEAPON)",
+                            "Swing 1 over."
+                        ],
+                        [
+                            0.633333,
+                            "MTA_LerpAgain",
+                            "Frame after the Remove: the plugin may move the player again."
+                        ],
+                        [
+                            0.933333,
+                            "Collision_Add.Node(WEAPON)|ID(2)|Scale(1.0)",
+                            "Swing 2 capsule, new ID so it can hit the same target again."
+                        ],
+                        [
+                            0.933333,
+                            "MTA_ArriveBy",
+                            "Swing 2: the lerp opened at 0.633 aims here."
+                        ],
+                        [
+                            0.966667,
+                            "HitFrame",
+                            "Swing 2 peak."
+                        ]
+                    ],
+                    "source": "Move To Attacker README and source (your plugin, 1.2.0)"
+                },
+                {
+                    "name": "MTA_NoLerp",
+                    "mode": "event",
+                    "description": "Leave this attack alone: no lerp toward the target and no turn to face it. The time of the annotation does not matter. With Open Animation Replacer it counts for the animation that really plays. Needs the plugin setting 'Animations can opt out (MTA_NoLerp)', which is on by default. Used on your three Blade Beam clips. It switches off every lerp in the clip, including those opened by MTA_LerpAgain.",
+                    "example": "MTA_NoLerp",
+                    "source": "Move To Attacker README and source (your plugin, 1.2.0)"
+                },
+                {
+                    "name": "MTA_LerpStart",
+                    "mode": "event",
+                    "description": "The earliest moment in the clip at which the plugin may move or turn the player. The attack plays untouched until this mark, for a wind-up that should stay planted. The target is still chosen during the wait, so the lerp starts at once at the mark and spreads the missing distance over the time from the mark to the arrival moment. If the mark is after the arrival moment, the lerp runs at top speed from the mark for the catch-up time. If a clip has several, the earliest one counts. Without it the lerp may start with the clip. It holds back the lerp it falls in: for the first lerp that is the stretch from the clip start, for a later one the stretch from its MTA_LerpAgain to the next. So a clip may carry one per lerp. Keep it at or after the MTA_LerpAgain of the same swing; placed before that mark it would delay the previous lerp in a combined Seq export.",
+                    "example": "MTA_LerpStart",
+                    "source": "Move To Attacker README and source (your plugin, 1.2.0)"
+                },
+                {
+                    "name": "MTA_ArriveBy",
+                    "mode": "event",
+                    "description": "The moment the player should be in weapon range. Overrides the plugin's 'Be in range by' setting (weaponSwing or HitFrame). It may repeat, one per lerp: the first lerp aims at the first MTA_ArriveBy in the clip, and each MTA_LerpAgain aims at the first MTA_ArriveBy at or after its own mark. It also makes a clip count as an attack clip on its own, so a pure dash animation with no weaponSwing or HitFrame needs it at the time the player should be there. It is a goal, not a cutoff: the lerp keeps closing for the catch-up time (0.3 s by default) if the speed cap made it late.",
+                    "example": "MTA_ArriveBy",
+                    "source": "Move To Attacker README and source (your plugin, 1.2.0)"
+                },
+                {
+                    "name": "MTA_LerpAgain",
+                    "mode": "event",
+                    "description": "Opens one more lerp at this time, for an attack with several swings. May repeat, one per later swing. From the mark the plugin may move and turn the player again, measuring the distance afresh, so a target knocked back by the first hit is followed. The lerp aims at the first MTA_ArriveBy at or after the mark, so always pair it with one on that swing's first Collision_Add frame; without it the plugin falls back to weaponSwing or HitFrame per a user setting. It ends at that arrival plus the catch-up time, or at the next MTA_LerpAgain. The lerp before it is cut off at the mark, and between two lerps the player is not touched. Place it where the body starts to travel toward that swing: by default the frame after the previous swing's Collision_Remove, never before the previous HitFrame, and later if the body stays planted through a wind-up. Leave at least 3 frames before its MTA_ArriveBy, or drop both and let that swing play planted. If the body stays planted through a wind-up, add an MTA_LerpStart at the same frame or later to hold this lerp. A mark that ends up before the file's first MTA_ArriveBy, as when a later Seq member is exported alone, is harmless: the first lerp is cut there and the new one aims at the same arrival. Two MTA_ArriveBy without an MTA_LerpAgain between them leave the later swing with no lerp. Needs MoveToAttacker 1.2.0; not yet tested in game.",
+                    "example": "MTA_LerpAgain",
+                    "source": "Move To Attacker README and source (your plugin, 1.2.0)"
+                },
+                {
+                    "name": "weaponSwing / HitFrame",
+                    "mode": "info",
+                    "description": "How the plugin uses the vanilla events: a clip counts as an attack clip if it has weaponSwing, HitFrame or MTA_ArriveBy. The arrival moment is weaponSwing or HitFrame, whichever the 'Be in range by' setting picks, unless the clip has MTA_ArriveBy.",
+                    "source": "Move To Attacker README and source (your plugin, 1.1.0)"
+                },
+                {
+                    "name": "animmotion",
+                    "mode": "info",
+                    "description": "The plugin reads the clip's animmotion keys to know how far the animation itself will still carry the player before the arrival moment, and subtracts that from the lerp so the two do not stack. Clips without animmotion still work: the plugin then only tops up the movement the engine asks for each frame. The HKX exporter writes these keys for you.",
+                    "source": "Move To Attacker README and source (your plugin, 1.1.0)"
+                }
+            ]
+        },
+        {
+            "name": "Misc",
+            "intro": "Events from other plugins and from your own FF7 setup.",
+            "entries": [
+                {
+                    "name": "animmotion",
+                    "mode": "event",
+                    "insert": "animmotion 0 0 0",
+                    "description": "Animation Motion Revolution root motion key: animmotion X Y Z, cumulative from the clip start, in game units, +Y forward, Z up. The HKX exporter writes these from the NPC root node, so you rarely place them by hand.",
+                    "example": "animmotion 0 120 0",
+                    "source": "AMR, HKX export notes"
+                },
+                {
+                    "name": "animrotation",
+                    "mode": "event",
+                    "insert": "animrotation 0",
+                    "description": "Animation Motion Revolution root rotation key: cumulative yaw in degrees about local +Z. Also written by the HKX exporter.",
+                    "example": "animrotation 90",
+                    "source": "AMR, HKX export notes"
+                },
+                {
+                    "name": "TDM_AttackStart",
+                    "mode": "event",
+                    "description": "True Directional Movement attack phase marker. TDM_AttackMid, TDM_AttackEnd and TDM_AttackStop are the others; TDM's documentation describes what each phase changes.",
+                    "example": "TDM_AttackStart",
+                    "source": "MCO/ADXP template",
+                    "unverified": true
+                },
+                {
+                    "name": "TDM_AttackMid",
+                    "mode": "event",
+                    "description": "True Directional Movement attack phase marker.",
+                    "example": "TDM_AttackMid",
+                    "source": "MCO/ADXP template",
+                    "unverified": true
+                },
+                {
+                    "name": "TDM_AttackEnd",
+                    "mode": "event",
+                    "description": "True Directional Movement attack phase marker.",
+                    "example": "TDM_AttackEnd",
+                    "source": "MCO/ADXP template",
+                    "unverified": true
+                },
+                {
+                    "name": "TDM_AttackStop",
+                    "mode": "event",
+                    "description": "True Directional Movement attack phase marker.",
+                    "example": "TDM_AttackStop",
+                    "source": "MCO/ADXP template",
+                    "unverified": true
+                },
+                {
+                    "name": "MeleeTrace_Right_Start",
+                    "mode": "event",
+                    "description": "Seen in one clip of your FF7 moveset with MeleeTrace_Right_Stop. The plugin that reads it is not identified here.",
+                    "example": "MeleeTrace_Right_Start",
+                    "source": "FF7 moveset",
+                    "unverified": true
+                },
+                {
+                    "name": "MeleeTrace_Right_Stop",
+                    "mode": "event",
+                    "description": "Pairs with MeleeTrace_Right_Start.",
+                    "example": "MeleeTrace_Right_Stop",
+                    "source": "FF7 moveset",
+                    "unverified": true
+                },
+                {
+                    "name": "FF7Running",
+                    "mode": "event",
+                    "description": "Your FF7 locomotion: refresh event placed every 3 frames (every3) in run stop clips.",
+                    "example": "FF7Running",
+                    "source": "FF7 annotation presets"
+                },
+                {
+                    "name": "FF7Sprinting",
+                    "mode": "event",
+                    "description": "Your FF7 locomotion: refresh event placed every 3 frames in sprint stop clips.",
+                    "example": "FF7Sprinting",
+                    "source": "FF7 annotation presets"
+                },
+                {
+                    "name": "FF7Walking",
+                    "mode": "event",
+                    "description": "Your FF7 locomotion: refresh event placed every 3 frames in walk stop clips.",
+                    "example": "FF7Walking",
+                    "source": "FF7 annotation presets"
+                },
+                {
+                    "name": "FF7RunStart_End",
+                    "mode": "event",
+                    "description": "Your FF7 locomotion: at frameLast-5 of the run start clip, hands over to the run loop before the start clip can loop. FF7SprintStart_End and FF7WalkStart_End work the same way.",
+                    "example": "FF7RunStart_End",
+                    "source": "FF7 annotation presets"
+                },
+                {
+                    "name": "FF7RunStop_End",
+                    "mode": "event",
+                    "description": "Your FF7 locomotion: at frameLast-5 of the run stop idle cut, so the clip cannot loop before OAR swaps to idle. FF7SprintStop_End and FF7WalkStop_End work the same way.",
+                    "example": "FF7RunStop_End",
+                    "source": "FF7 annotation presets"
+                },
+                {
+                    "name": "@FF7OPERATOR|ON",
+                    "mode": "payload",
+                    "insert": "@FF7OPERATOR|ON",
+                    "description": "Read by your FF7 Operator Mode plugin (FF7OperatorMode.dll) from the payload of an animation event on the player; PIE. is only the carrier, Payload Interpreter itself does not handle it and no behavior patch event is needed. Turns Operator Mode on from inside a clip, with no change animation: the clip plays on and the player is in the Operator stance when it ends. Plays the switch burst effect. Ignored, with a log line, if the weapon is not drawn or the right hand holds no two-handed sword. @FF7OPERATOR with no word, or with any other word, also means ON. Built and deployed, not yet tested in game.",
+                    "example": "PIE.@FF7OPERATOR|ON",
+                    "source": "FF7 Operator Mode plugin source (your plugin)"
+                },
+                {
+                    "name": "@FF7OPERATOR|OFF",
+                    "mode": "payload",
+                    "insert": "@FF7OPERATOR|OFF",
+                    "description": "Turns Operator Mode off from inside a clip, with no change attack and no effect.",
+                    "example": "PIE.@FF7OPERATOR|OFF",
+                    "source": "FF7 Operator Mode plugin source (your plugin)"
+                },
+                {
+                    "name": "@FF7OPERATOR|TOGGLE",
+                    "mode": "payload",
+                    "insert": "@FF7OPERATOR|TOGGLE",
+                    "description": "Turns Operator Mode on if it is fully off, otherwise off.",
+                    "example": "PIE.@FF7OPERATOR|TOGGLE",
+                    "source": "FF7 Operator Mode plugin source (your plugin)"
+                }
+            ]
+        }
+    ]
+}

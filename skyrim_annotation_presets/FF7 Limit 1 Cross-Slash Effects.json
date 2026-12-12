@@ -1,0 +1,85 @@
+{
+    "description": "Effects of Cloud's limit 1 from FF7 Rebirth (B_AtkLimit01_0): the kanji strokes of the three cuts (CrossSlash_01, _02, _03) and a dust puff at the feet for each cut. Frames are 30 fps frames from the clip start and fit a clip as long as the Rebirth one (5.10 s, 153 frames); move the bookmarks if yours differs. The FF7 Limit Gauge plugin spawns the effects in game (it needs Payload Interpreter for the PIE event). Format: PIE.@FF7VFX|nif|root or weapon|seconds|x|y|z, then nine rotation numbers for a tilted spawn. x right, y forward, z up, Skyrim units from the root. PIE.@FF7VFXEND ends an effect that follows the weapon. The sword trail is drawn by Precision and has no annotation here. Sounds: 10 SoundPlay annotations using the mod FF7 Cloud Audio - Rebirth. Seven are the game's own cues at its times; the three FF7R_Par_Limit01_CrossSlash sounds are paired with the effects by name. Camera: 4 PIE.@FF7SHAKE|strength|seconds annotations at the game's camera shake times (the strengths are estimates). Cloud's voice lines are not included. Written by FF7 Limit Gauge SKSE/tools/make_annotation_presets.py.",
+    "annotations": [
+        {
+            "position": "frame11",
+            "text": "SoundPlay.FF7R_Cloud_limit01_whoosh"
+        },
+        {
+            "position": "frame16",
+            "text": "SoundPlay.FF7R_B_AtkLimit01_0_Sword"
+        },
+        {
+            "position": "frame17",
+            "text": "PIE.@FF7SHAKE|0.5|0.45"
+        },
+        {
+            "position": "frame44",
+            "text": "SoundPlay.FF7R_se_B_NAttack01_0"
+        },
+        {
+            "position": "frame48",
+            "text": "PIE.@FF7SHAKE|1|0.45"
+        },
+        {
+            "position": "frame48",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit01_CrossSlash_01.nif|root|1.2|0|70|84"
+        },
+        {
+            "position": "frame48",
+            "text": "SoundPlay.FF7R_Par_Limit01_CrossSlash_01"
+        },
+        {
+            "position": "frame49",
+            "text": "PIE.@FF7VFX|RebirthVFX/Cmn_Smoke_01.nif|root|1.6|0|84|0"
+        },
+        {
+            "position": "frame59",
+            "text": "SoundPlay.FF7R_se_B_NAttack02_0"
+        },
+        {
+            "position": "frame62",
+            "text": "PIE.@FF7VFX|RebirthVFX/Cmn_Smoke_01.nif|root|1.6|0|84|0"
+        },
+        {
+            "position": "frame62",
+            "text": "PIE.@FF7SHAKE|1|0.45"
+        },
+        {
+            "position": "frame62",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit01_CrossSlash_02.nif|root|1.5|0|70|84"
+        },
+        {
+            "position": "frame62",
+            "text": "SoundPlay.FF7R_Par_Limit01_CrossSlash_02"
+        },
+        {
+            "position": "frame84",
+            "text": "SoundPlay.FF7R_se_B_NAttack05_0"
+        },
+        {
+            "position": "frame87",
+            "text": "PIE.@FF7SHAKE|1.5|0.45"
+        },
+        {
+            "position": "frame88",
+            "text": "PIE.@FF7VFX|RebirthVFX/Limit01_CrossSlash_03.nif|root|2.6|0|70|84"
+        },
+        {
+            "position": "frame88",
+            "text": "SoundPlay.FF7R_Par_Limit01_CrossSlash_03"
+        },
+        {
+            "position": "frame89",
+            "text": "PIE.@FF7VFX|RebirthVFX/Cmn_Smoke_01.nif|root|1.6|0|84|0"
+        },
+        {
+            "position": "frame114",
+            "text": "SoundPlay.FF7R_se_kamaenaoshi"
+        },
+        {
+            "position": "frame137",
+            "text": "SoundPlay.FF7R_B_AtkCharge01_0_set"
+        }
+    ]
+}
