@@ -330,10 +330,13 @@ def install_hax_game_exporter():
                         process_dest = os.path.join(data_dest, "Process")
                         if os.path.exists(process_source):
                             try:
-                                # Remove old Process folder and copy fresh
-                                if os.path.exists(process_dest):
-                                    shutil.rmtree(process_dest)
-                                shutil.copytree(process_source, process_dest)
+                                # Update the shipped process files; any other file in the folder stays
+                                if not os.path.isdir(process_dest):
+                                    os.makedirs(process_dest)
+                                for process_name in sorted(os.listdir(process_source)):
+                                    process_file = os.path.join(process_source, process_name)
+                                    if os.path.isfile(process_file):
+                                        shutil.copy2(process_file, os.path.join(process_dest, process_name))
                                 print("Updated Process folder with latest export process scripts")
                             except Exception as pe:
                                 cmds.warning("Could not update Process folder: " + str(pe))
